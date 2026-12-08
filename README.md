@@ -12,6 +12,18 @@ It shares its core with the [DaveroAI Rillet Agent Library](https://github.com/D
 | 4 | CPQ and contract sync | Closed-won deal + signed order form → draft Tabs customer, contract, file and billing terms; checks contract vs CRM vs price book; verifies contracts Tabs' own contract processing read. Never marks a contract processed | 1 draft |
 | 5 | AP portals and cash exceptions | Submits invoices to Coupa / Ariba with the right PO; catches rejections and approved-but-unpaid invoices; writes off small short-pays; flags unapplied cash | 1 (demo: 2) |
 
+## Tabs native vs DaveroAI agents
+
+Tabs already automates a lot of the contract-to-cash cycle. Each DaveroAI agent adds data Tabs does not hold, client-specific policy, or a human checkpoint, and never re-runs Tabs' invoicing, dunning or revenue recognition. Based on Tabs' public product pages and API docs as of December 2026; confirm in the client's account before scoping.
+
+| # | Agent | Tabs already does | The agent adds |
+|---|---|---|---|
+| 1 | Last-mile reporting pack | Real-time reporting on ARR, revenue (ARR and revenue waterfalls), cash, AR balances and renewals; cash forecasting report | One monthly board, lender and investor pack in the client's format: MRR waterfall, NRR, DSO and AR ageing together; CSV tie-out back to Tabs revenue; stale drafts and renewals flagged; commentary; CFO approval before it goes out |
+| 2 | Commitments and true-ups | Reads minimums, commitments, burn-downs and true-ups from the signed contract; tracks prepaid drawdowns and flags low balances; trues up committed spend at term end | Projects end-of-term usage mid-term; warns the account owner of breakage 60+ days ahead; prompts a renewal when none is open; drafts a true-up only where the term is not set up in Tabs, with a second approver over $10k; strategic accounts go to review |
+| 3 | Usage feed | Usage Events API with idempotency keys (45 days); rates usage against contract tiers and commitments; recalculates usage invoices hourly | The pipe from the client's warehouse: maps accounts and metrics; removes source duplicates; holds out-of-period, already-invoiced, negative, unknown and spiking usage before it reaches an invoice; deterministic keys so a re-run never double-bills |
+| 4 | CPQ and contract sync | AI contract ingestion builds billing and revenue schedules from the signed PDF; ingests amendments; Salesforce and HubSpot integrations | Starts from the CRM closed-won deal; checks contract vs CRM vs price book and discount policy; flags non-standard terms; blocks SKUs with no Tabs item or event type; verifies what Tabs ingested. A person still marks the contract processed |
+| 5 | AP portals and cash exceptions | Automated invoicing and collections reminders; online payments; AI payment reconciliation | Submits invoices to Coupa or Ariba with the right PO (not found in Tabs' public material); works portal rejections and approved-but-unpaid invoices; writes off small short-pays within tolerance; routes unapplied cash |
+
 ## Quick start
 
 New here? Follow the step-by-step [Setup Guide (Word)](docs/DaveroAI_Tabs_Agent_Library_Setup_Guide.docx): local run, Claude mode, Tabs sandbox, client setup and go-live.

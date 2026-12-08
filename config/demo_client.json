@@ -1,0 +1,30 @@
+{
+  "client": "Northwind Metrics (demo)",
+  "as_of": "2026-12-05",
+  "period": "2026-11",
+  "systems": {"billing": "tabs", "crm": "salesforce", "usage": "snowflake", "portals": ["coupa", "ariba"]},
+  "kill_switch_all": false,
+  "policy": {
+    "max_discount_pct": 20,
+    "usage_spike_ratio": 2.0,
+    "shortfall_pct": 25,
+    "true_up_second_approver_over": 10000,
+    "true_up_sku": "TRUEUP",
+    "renewal_window_days": 60,
+    "stale_draft_days": 7,
+    "short_pay_tolerance": 50,
+    "approved_unpaid_grace_days": 5,
+    "sku_event_types": {"API-CALLS": "api_calls", "ROWS": "rows_processed"},
+    "slack_ar_channel": "#ar",
+    "slack_collections_channel": "#collections",
+    "slack_cs_channel": "#customer-success"
+  },
+  "tabs": {"enabled": false},
+  "agents": {
+    "1": {"tier": 1, "approvers": ["cfo"], "recipients": ["board@northwind.example", "investors@northwind.example"]},
+    "2": {"tier": 1, "approvers": ["billing.lead", "controller"]},
+    "3": {"tier": 2, "max_amount": 25000, "min_confidence": 0.95, "approvers": ["billing.lead"]},
+    "4": {"tier": 1, "approvers": ["billing.specialist", "billing.lead"]},
+    "5": {"tier": 2, "max_amount": 50000, "min_confidence": 0.95, "approvers": ["ar.specialist", "controller"]}
+  }
+}

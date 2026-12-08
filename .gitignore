@@ -1,0 +1,7 @@
+.sandbox/
+outputs/
+cards/
+sample_data/
+__pycache__/
+*.pyc
+.pytest_cache/

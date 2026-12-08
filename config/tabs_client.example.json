@@ -1,0 +1,38 @@
+{
+  "client": "Example client on Tabs",
+  "as_of": "2026-12-05",
+  "period": "2026-11",
+  "systems": {"billing": "tabs", "crm": "salesforce", "usage": "snowflake", "portals": ["coupa"]},
+  "kill_switch_all": false,
+  "policy": {
+    "max_discount_pct": 20, "usage_spike_ratio": 2.0, "shortfall_pct": 25, "true_up_second_approver_over": 10000,
+    "true_up_sku": "TRUEUP", "renewal_window_days": 60, "stale_draft_days": 7, "short_pay_tolerance": 50,
+    "approved_unpaid_grace_days": 5, "sku_event_types": {"API-CALLS": "api_calls"},
+    "slack_ar_channel": "#ar", "slack_collections_channel": "#collections", "slack_cs_channel": "#customer-success"
+  },
+  "tabs": {
+    "enabled": true,
+    "environment": "sandbox",
+    "base_url": "<sandbox host from the Tabs Implementation Manager>",
+    "usage_base_url": "<sandbox usage-events host from the Tabs Implementation Manager>",
+    "external_source": "salesforce",
+    "use_tabs_contract_processing": false,
+    "contract_folder": "<folder the CRM adapter downloads signed order forms to>",
+    "custom_fields": {"portal": "AP Portal", "po_required": "PO Required", "tags": "Davero Tags", "owner": "Account Owner"},
+    "event_type_metrics": {"API Calls": "api_calls"},
+    "revenue_categories": {"Subscription": "subscription", "Usage": "usage", "Professional services": "services"},
+    "paths": {
+      "revenue": "/v3/revenue",
+      "contract_usage": "/v3/contracts/{contract_id}/usage",
+      "cash_forecast": "/v3/reports/cash-forecasting",
+      "invoice_po": "/v3/customers/{customer_id}/invoices/{invoice_id}/po-number"
+    }
+  },
+  "agents": {
+    "1": {"tier": 1, "approvers": ["cfo"], "recipients": []},
+    "2": {"tier": 1, "approvers": ["billing.lead", "controller"]},
+    "3": {"tier": 1, "approvers": ["billing.lead"]},
+    "4": {"tier": 1, "approvers": ["billing.specialist"]},
+    "5": {"tier": 1, "approvers": ["ar.specialist"]}
+  }
+}
